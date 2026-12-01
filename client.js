@@ -771,16 +771,20 @@ window.__ModuleLoader__.load({
       const loraItems = lora.data !== null && Array.isArray(lora.data.items) ? lora.data.items : [];
       const loraFiltered = useMemo(() => {
         if (needle === '') return loraItems;
-        return loraItems.filter((item) =>
-          haystackOf(typeof item.file === 'string' ? item.file : '', isPlainObject(item.meta) ? item.meta : {}).includes(
-            needle,
-          ),
+        const pathNeedle = needle.replace(/[\\/]+/g, '/');
+        return loraItems.filter(
+          (item) =>
+            haystackOf(typeof item.file === 'string' ? item.file : '', isPlainObject(item.meta) ? item.meta : {}).includes(
+              needle,
+            ) ||
+            (typeof item.file === 'string' && item.file.toLowerCase().replace(/[\\/]+/g, '/').includes(pathNeedle)),
         );
       }, [loraItems, needle]);
       const loraGroups = useMemo(() => groupLora(loraFiltered, t('group.unknown')), [loraFiltered, t]);
 
       const modelSections = models.data !== null && Array.isArray(models.data.sections) ? models.data.sections : [];
       const modelFiltered = useMemo(() => {
+        const pathNeedle = needle.replace(/[\\/]+/g, '/');
         const sections = [];
         for (const section of modelSections) {
           const items = Array.isArray(section.items) ? section.items : [];
@@ -792,7 +796,8 @@ window.__ModuleLoader__.load({
                     typeof item.file === 'string' ? item.file : '',
                     isPlainObject(item.meta) ? item.meta : {},
                   ).includes(needle) ||
-                  (typeof item.arch === 'string' && item.arch.toLowerCase().includes(needle)),
+                  (typeof item.arch === 'string' && item.arch.toLowerCase().includes(needle)) ||
+                  (typeof item.rel === 'string' && item.rel.toLowerCase().replace(/[\\/]+/g, '/').includes(pathNeedle)),
                 );
           if (kept.length > 0) sections.push({ key: section.key, items: kept });
         }
