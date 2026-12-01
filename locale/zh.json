@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "模型",
+    "description": "在左侧栏增加一个只读的「模型」面板，分两个分页。LoRA 页读取 D:\\CreativeModels\\lora_meta.json，按 base_group（MOSS、Anima、Illustrious / SDXL、Pony、Krea 2）分组列出每支 LoRA 的版本、别名、类型、文件名与建议权重，触发词默认折叠成一个短预览并标出字符数，点「展开」看全文、点「复制触发词」复制整串（鸣潮那支一万三千多字符的触发词不再撑爆卡片）。底模页直接扫描 D:\\CreativeModels\\ComfyUI\\models 下的 checkpoints、diffusion_models、text_encoders、vae 四个目录，再把 model_meta.json 作为补充元数据叠加：checkpoints 与 diffusion_models 按架构分小组（Anima、MOSS、Krea 2…，只看架构不看模型系列），未登记的文件照样列出并标「未登记」，卡片带大小、采样参数、速度、依赖与备注，台账里已不在磁盘的条目会单独提示。两页共用搜索框（名称、文件名、触发词、架构）和「重新读取」按钮；复制都走显式按钮。面板不写入任何文件；停用插件即移除侧栏条目与该页面。"
+  }
+}

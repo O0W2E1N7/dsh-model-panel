@@ -1,0 +1,45 @@
+{
+  "name": "dsh-model-panel",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "A read-only “Models” panel for DeepSeek Harness: browse local ComfyUI base models (scanned from disk) and LoRAs (from lora_meta.json), with collapsible trigger-word lists.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "comfyui",
+    "lora",
+    "models"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.2.3-alpha.2",
+    "node": ">=20"
+  }
+}

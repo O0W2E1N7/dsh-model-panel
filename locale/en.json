@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Models",
+    "description": "Adds a read-only “Models” panel to the left sidebar with two tabs. The LoRA tab re-reads D:\\CreativeModels\\lora_meta.json and groups every LoRA by base_group (MOSS, Anima, Illustrious / SDXL, Pony, Krea 2) with version, alias, kind, file name and default weight; trigger words stay collapsed to a short preview with a character count, so a 13k-character list no longer fills the card — “Expand” shows the whole list and “Copy trigger” copies it. The base-model tab walks the checkpoints, diffusion_models, text_encoders and vae folders under D:\\CreativeModels\\ComfyUI\\models and layers D:\\CreativeModels\\model_meta.json on top as optional metadata: checkpoints and diffusion models are split by architecture (Anima, MOSS, Krea 2 …, architecture only, never the fine-tune family), files the ledger does not describe are still listed and marked “Not in ledger”, each card carries size, sampling recipe, speed, dependencies and notes, and ledger entries missing from disk are reported. Both tabs share one search box (names, file names, triggers, arch) and a “Read again” button; copying always goes through an explicit button. The panel writes no file; disabling the plugin removes the sidebar entry and the page."
+  }
+}
